@@ -44,7 +44,7 @@ Permite a leitura e escrita de um LiveData.
 
 ## Composite Disposable
 
-O Disposable é uma interface contendo dois métodos, `dispose()` e isDisposed()`, que interrompe a recepção de dados pelo Observer (subscribe). É uma ferramenta do RxJava 2 que é usada para controlar o ciclo de vida do Observable, evitando que o Observable gere memory leaks no aparelho. O Composite Disposable (Descartável Combinado) é como se ele combinasse todos os disposables 
+O Disposable é uma interface contendo dois métodos, `dispose()` e `isDisposed()`, que interrompe a recepção de dados pelo Observer (subscribe). É uma ferramenta do RxJava 2 que é usada para controlar o ciclo de vida do Observable, evitando que o Observable gere memory leaks no aparelho. O Composite Disposable (Descartável Combinado) é como se ele combinasse todos os disposables para serem encerrados ao mesmo tempo. Primeiro, usa o `diposable.add()` e depois o `disposable.close()`
 
 Gerencia a memória do aparelho consumida pelas threads, então você adiciona todo o Observable ou Flowable dentro do disposable para gerenciar melhor o consumo de memória das threads.
 
