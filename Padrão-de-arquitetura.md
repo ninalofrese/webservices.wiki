@@ -1,4 +1,4 @@
-É uma forma de organizar o código, que influencia em performance, entendimento do código, escrita do código.
+É uma forma de organizar o código, que influencia em performance, entendimento do código, escrita do código e é otimizada para testes unitários e para o desenvolvimento multi-plataforma.
 
 ## MVVM (Model-View-ViewModel)
 - Baixo acoplamento
@@ -6,37 +6,56 @@
 
 ### Camada ViewModel (camada lógica)
 - Busca
-- Banco de Dados
-- 
+- RxJava
+- LiveData
 
 ### Camada View (camada de visualização)
 - Activity/ fragments
 - Adapters
+- Interfaces listener
 
 ### Camada Model
 - Entity (classes)
 - DAO
 - RoomDatabase
 
-## Jetpack
-É uma caixa de ferramentas que envolvem arquitetura, UI, Foundation, Behavior. Atende até versões anteriores, como a API 15.
-
+## [Jetpack](https://developer.android.com/jetpack)
+É uma caixa de ferramentas que envolvem arquitetura, UI, Foundation, Behavior. Atende até versões anteriores, como a API 15. O Android Room é uma das ferramentas, assim como o LiveData, entre outros.
 
 ## Architecture Components
 
 ### ViewModel
-Ajuda no tratamento para não perder estado da activity quando se gira a tela, por exemplo.
-Um ViewModel para cada view
 
-### LiveData
-É uma classe de suporte de dados que pode ser observada dentro de um determinado ciclo de vida. LiveData é só um tipo de leitura, ou seja, o dado não pode ser mudado indiretamente. É como se fosse um dado totalmente encapsulado, que só pode ser manipulado no mutableLiveData, em uma ViewModel
+Ajuda no tratamento para não perder estado da activity quando se gira a tela, por exemplo. O ideal é gerar uma ViewModel para cada view, como uma forma de simplificar o entendimento do código, mas pode criar uma ViewModel que gerencie várias.
+
+A diferença na criação de uma classe ViewModel é que ela herda de **ViewModel** ou **AndroidViewModel**. É mais recomendável usar o **AndroidViewModel** porque ele possui a classe Application no seu construtor, que pode ser passada como contexto pela biblioteca Room, por exemplo. A ViewModel não fornece o contexto e, em um possível upgrade para o Room ou algo que precise de contexto, teria que fazer a mudança para AndroidViewModel.
+
+### [LiveData](https://developer.android.com/topic/libraries/architecture/livedata)
+
+É uma classe de suporte de dados que pode ser observada dentro de um determinado ciclo de vida. LiveData é só um tipo de leitura, ou seja, o dado não pode ser mudado indiretamente. É como se fosse um dado totalmente encapsulado, que só pode ser manipulado no mutableLiveData, em uma ViewModel. Ela notifica o LifecycleOwner quando o banco de dados subjacente for alterado.
+
+![LiveData](https://github.com/ninalofrese/webservices/blob/master/padraoarquiteturavalormvvm/livedata.png)
 
 ## mutableLiveData<T>
-Permite alterar um LiveData 
+Permite a leitura e escrita de um LiveData.
 
 ## TypeConverters
-É uma annotation que ajuda a converter tipos de dados. Funciona diretamente com métodos.
+É uma annotation que ajuda a converter tipos de dados. Funciona diretamente com métodos. Mais na parte de [Android Room](https://github.com/ninalofrese/BancoDeDados/wiki/BD-e-Android-Room#typeconverters)
 
 ## Composite Disposable
-Gerencia a memória do aparelho consumida pelas threads.
 
+O Disposable é uma interface contendo dois métodos, `dispose()` e isDisposed()`, que interrompe a recepção de dados pelo Observer (subscribe). É uma ferramenta do RxJava 2 que é usada para controlar o ciclo de vida do Observable, evitando que o Observable gere memory leaks no aparelho. O Composite Disposable (Descartável Combinado) é como se ele combinasse todos os disposables 
+
+Gerencia a memória do aparelho consumida pelas threads, então você adiciona todo o Observable ou Flowable dentro do disposable para gerenciar melhor o consumo de memória das threads.
+
+- É melhor ter um disposable por Activity/Fragment, assim como um por ViewModel
+
+
+***
+
+- [ViewModel](https://medium.com/android-dev-moz/aac4-f971fed5d2a3)
+- [Exemplo de MVVM e LiveData](https://proandroiddev.com/mvvm-architecture-viewmodel-and-livedata-part-1-604f50cda1)
+- [Básico de LiveData](https://medium.com/android-dev-moz/aac5-9c56e6b4cffc)
+- [Mais sobre transformations do LiveData](https://outline.com/u3Gt4z)
+- [Uso de disposable em Kotlin](https://medium.com/the-kotlin-chronicle/managing-disposables-in-rxjava-2-the-less-bad-version-b3ff2b0b72a2)
+- [Disposable under the hood](https://outline.com/MXNnGX)
