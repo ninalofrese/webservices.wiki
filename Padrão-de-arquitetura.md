@@ -1,25 +1,37 @@
-É uma forma de organizar o código, que influencia em performance, entendimento do código, escrita do código e é otimizada para testes unitários e para o desenvolvimento multi-plataforma.
+É uma forma de organizar o código, que influencia em performance, entendimento do código, escrita do código e é otimizada para testes unitários e para o desenvolvimento multi-plataforma. É mais do que organizar em pastas, são camadas dos modelos.
 
 ## MVVM (Model-View-ViewModel)
 - Baixo acoplamento
 - Coesão (objetividade)
+- Comunicação por métodos, não por interfaces como no MVP
 
 ### Camada ViewModel (camada lógica)
 - Busca
 - RxJava
 - LiveData
 
+> A camada **ViewModel** intermedia o Model e o View. É onde fica a regra de negócio.
+
 ### Camada View (camada de visualização)
 - Activity/ fragments
 - Adapters
 - Interfaces listener
 
+> Ao comunicar entre essas camadas, os intents/ bundles apenas transportam os dados que são populados nas camadas anteriores.
+
 ### Camada Model
 - Entity (classes)
 - DAO
 - RoomDatabase
+- Repository
+
+> **Repository** é a camada intermediária entre data (DB/ API) e as ViewModels (que fazem o acesso aos dados). É opcional.
 
 ![MVVM](https://github.com/ninalofrese/webservices/blob/master/MVVMweb.jpg)
+
+### Util/ Helper
+
+Geralmente não fica dentro de nenhuma das camadas, porque pode conter métodos utilitários para qualquer lugar do app. Contém sempre métodos estáticos para coisas reutilizadas.
 
 ## [Jetpack](https://developer.android.com/jetpack)
 É uma caixa de ferramentas que envolvem arquitetura, UI, Foundation, Behavior. Atende até versões anteriores, como a API 15. O Android Room é uma das ferramentas, assim como o LiveData, entre outros.
