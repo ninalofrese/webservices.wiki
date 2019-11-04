@@ -19,6 +19,8 @@
 - DAO
 - RoomDatabase
 
+![MVVM](https://github.com/ninalofrese/webservices/blob/master/MVVMweb.jpg)
+
 ## [Jetpack](https://developer.android.com/jetpack)
 É uma caixa de ferramentas que envolvem arquitetura, UI, Foundation, Behavior. Atende até versões anteriores, como a API 15. O Android Room é uma das ferramentas, assim como o LiveData, entre outros.
 
