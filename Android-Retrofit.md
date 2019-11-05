@@ -89,4 +89,4 @@ public class ApiService {
 
 ## Retrofit na camada ViewModel
 
-É na camada ViewModel que tem as regras de negócio, ou seja, toda a lógica passar parâmetros para pesquisar na API entram aqui, mas é possível ter um arquivo repository que faça essa intermediação, mas é totalmente opcional.
+É na camada ViewModel que tem as regras de negócio, ou seja, toda a lógica passar parâmetros para pesquisar na API entram aqui, mas é possível ter um arquivo repository que faça essa intermediação, mas é totalmente opcional. A implementação do Retrofit nesta camada é com o RX Java, então não é muito diferente do que já era feito.
