@@ -36,6 +36,8 @@ Geralmente não fica dentro de nenhuma das camadas, porque pode conter métodos 
 ## [Jetpack](https://developer.android.com/jetpack)
 É uma caixa de ferramentas que envolvem arquitetura, UI, Foundation, Behavior. Atende até versões anteriores, como a API 15. O Android Room é uma das ferramentas, assim como o LiveData, entre outros.
 
+[Link interessante sobre a arquitetura e Jetpack](https://developer.android.com/jetpack/docs/guide#top_of_page)
+
 ## Architecture Components
 
 ### ViewModel
