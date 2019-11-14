@@ -24,6 +24,7 @@ Toda vez que você usa uma `Intent` com `startActivity()`, `startActivityForResu
 - Persistir os dados no banco de dados, e depois recuperar do banco buscando pelo ID.
 - O [Event Bus](http://greenrobot.org/eventbus/documentation/how-to-get-started/) é bastante utilizado. É uma dependência leve (~ 40 KB), com performance similar ao `Parcelable`, que não pede boilerplate nos POJOs e tem implementação simples.
 - Dá para fazer uma gambiarra e comunicar entre 2 fragments com o mesmo ViewModel. O segredo é passar o `getActivity()` dentro de `ViewModelProviders.of(getActivity()) ... `. Esse método só funciona se for feito entre 2 fragmentos e se eles compartilham a mesma activity. Não é muito indicado, porque aumenta o acoplamento.
+- No caso de ser um dado que será reproduzido em várias activities, dá pra fazer um [Extend Livedata](- https://developer.android.com/topic/libraries/architecture/livedata#extend_livedata)
 
 ***
 
@@ -31,3 +32,4 @@ Toda vez que você usa uma `Intent` com `startActivity()`, `startActivityForResu
 - https://stackoverflow.com/a/56058763/12143117
 - https://stackoverflow.com/a/49520552/12143117
 - https://developer.android.com/topic/libraries/architecture/livedata#extend_livedata
+- https://medium.com/google-developer-experts/viewmodels-under-the-hood-f8e286c4cc72
