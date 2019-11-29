@@ -22,6 +22,7 @@ public class ExampleUnitTest {
 Simula o máximo de fidelidade possível uma situação real de uso do produto. Se usa emuladores de aparelhos diversos, ou farm de aparelhos para realizar os testes direto.
 
 - Testa as views e usa o Espresso, testando as expectativas e interações do usuário
+- Fica em uma pasta chamada `androidTest`
 
 ```
 @RunWith(AndroidJUnit4.class)
