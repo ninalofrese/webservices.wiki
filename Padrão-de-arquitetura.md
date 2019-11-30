@@ -69,6 +69,7 @@ Gerencia a memória do aparelho consumida pelas threads, então você adiciona t
 
 ***
 
+- [Comunicação entre View e ViewModel](https://android.jlelse.eu/mvvm-how-view-and-viewmodel-should-communicate-8a386ce1bb42)
 - [ViewModel](https://medium.com/android-dev-moz/aac4-f971fed5d2a3)
 - [Exemplo de MVVM e LiveData](https://proandroiddev.com/mvvm-architecture-viewmodel-and-livedata-part-1-604f50cda1)
 - [Básico de LiveData](https://medium.com/android-dev-moz/aac5-9c56e6b4cffc)
