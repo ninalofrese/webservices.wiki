@@ -68,6 +68,48 @@ Gerencia a memória do aparelho consumida pelas threads, então você adiciona t
 
 - É melhor ter um disposable por Activity/Fragment, assim como um por ViewModel
 
+## ViewModelFactory
+
+Em alguns casos, você vai querer que um ViewModel já inicialize com algum valor, como por exemplo quando há dados que vêm de um Bundle. Uma maneira de fazer isso é com o ViewModelFactory, que permite que você defina um construtor personalizado para uma ViewModel que é chamada quando você usa o ViewModelProviders. Por padrão, é o ViewModelProviders que instancia o ViewModel com um Factory padrão.
+
+Esses são alguns passos para ter um ViewModelFactory:
+
+- Criar um ViewModel que tem um parâmetro no construtor
+- Criar um ViewModelFactory para o ViewModel
+- Fazer com que o Factory construa o ViewModel com o parâmetro do construtor
+- Passar o ViewModelFactory junto com o ViewModelProviders
+
+```
+class ScoreViewModelFactory(private val finalScore: Int) : ViewModelProvider.Factory {
+    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(ScoreViewModel::class.java)){
+            return ScoreViewModel(finalScore) as T
+        }
+        throw IllegalArgumentException("Unknown ViewModel class")
+    }
+}
+```
+
+```
+class ScoreViewModel(finalScore: Int) : ViewModel() {
+
+    private val _score = MutableLiveData<Int>()
+    val score: LiveData<Int>
+        get() = _score
+
+    init {
+        Log.i("ScoreViewModel", "Final score is $finalScore")
+        _score.value = finalScore
+    }
+}
+```
+
+```
+viewModelFactory =
+            ScoreViewModelFactory(ScoreFragmentArgs.fromBundle(arguments!!).score)
+        viewModel = ViewModelProviders.of(this, viewModelFactory)
+            .get(ScoreViewModel::class.java)
+```
 
 ***
 
