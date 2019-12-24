@@ -50,6 +50,8 @@ A diferença na criação de uma classe ViewModel é que ela herda de **ViewMode
 
 É uma classe de suporte de dados que pode ser observada dentro de um determinado ciclo de vida. LiveData é só um tipo de leitura, ou seja, o dado não pode ser mudado indiretamente. É como se fosse um dado totalmente encapsulado, que só pode ser manipulado no mutableLiveData, em uma ViewModel. Ela notifica o LifecycleOwner quando o banco de dados subjacente for alterado.
 
+https://developer.android.com/topic/libraries/architecture/saving-states#options_for_preserving_ui_state
+
 ![LiveData](https://github.com/ninalofrese/webservices/blob/master/padraoarquiteturavalormvvm/livedata.png)
 
 ## mutableLiveData<T>
