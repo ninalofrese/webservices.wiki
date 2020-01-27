@@ -1,0 +1,2 @@
+- Completable é usado para retornar apenas sucesso ou erro.
+- No RX, as exceções são melhores se colocadas em `Single.error` ao invés do throw, onde pode crashar
